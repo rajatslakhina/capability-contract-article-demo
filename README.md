@@ -6,7 +6,7 @@ iOS 27's Foundation Models provider protocols let a roughly 4K-context on-device
 
 This package is the missing artifact: an explicit, testable declaration of what each backend can actually honour — context budget, tokenizer, tool-call semantics, structured-output guarantee, streaming granularity, refusal reporting and privacy tier — plus a router that admits, degrades or **refuses** a request against that declaration instead of discovering the gap in production.
 
-Article: (added after publish)
+Article: [“Swap Any LLM in One Line” Is True. That’s Exactly the Problem.](https://medium.com/@er.rajatlakhina/swap-any-llm-in-one-line-is-true-thats-exactly-the-problem-ca9e95f7180f)
 
 ---
 
