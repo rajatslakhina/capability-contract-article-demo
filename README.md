@@ -46,6 +46,7 @@ POLICY: pragmatic (lossy allowed, 25% truncation cap)
     -> Private Cloud Compute  [truncate prompt by 4330 tokens]
        · on-device (38889/2896 tok): rejected: truncating 35993 tokens exceeds the 9722-token truncation allowance
        · private-cloud (35898/31568 tok): admitted, degraded: truncate prompt by 4330 tokens
+       · hosted-frontier: not reached
   Health note rewrite (pinned on-device)
     -> REFUSED: no registered backend can honour this contract under the current policy
        · on-device (5834/3496 tok): rejected: truncating 2338 tokens exceeds the 1458-token truncation allowance
