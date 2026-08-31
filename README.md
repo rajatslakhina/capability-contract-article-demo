@@ -63,7 +63,7 @@ POLICY: strict (no lossy trades)
 Three things worth reading twice:
 
 1. **The same 26,000-character prompt is 7,223 tokens on-device, 6,667 on PCC and 5,910 on the hosted endpoint.** One prompt, three token counts, because a shared call site does not share a tokenizer. That is why `RequestRequirements` measures characters and lets the envelope convert.
-2. **Under the strict policy, the 128K hosted endpoint is rejected on refusal semantics, not context.** It has 126,800 tokens of headroom and still cannot honour the request, because its refusals arrive as ordinary text.
+2. **Under the strict policy, the 128K hosted endpoint is rejected on refusal semantics, not window size.** It uses 31,819 of its 126,800-token budget — 94,981 tokens still unused — and fails three checks anyway: one tool round where three were asked for, best-effort schema where constrained decoding was required, and refusals that arrive as ordinary prose. `.strict` compensates for the first two in-app, because neither changes what the user reads. The third is the wall.
 3. **The privacy-pinned request is refused, not widened.** `ContractViolation.privacyTierExceeded` is the one violation with `isDegradable == false`.
 
 ---
@@ -116,7 +116,7 @@ The SwiftUI layer (`ContractRoutingView`) compiles against the SwiftUI module an
 ## Layout
 
 ```
-Sources/CapabilityContract/      715 lines — envelope, checker, planner, router, catalog
+Sources/CapabilityContract/      718 lines — envelope, checker, planner, router, catalog
 Sources/CapabilityContractUI/    149 lines — SwiftUI decision + audit-trail screen
 Tests/CapabilityContractTests/   290 lines — 20 tests
 Demo/, Demo.xcodeproj/                     — runnable app, local package reference

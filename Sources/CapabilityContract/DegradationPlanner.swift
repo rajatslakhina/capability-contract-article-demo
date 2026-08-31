@@ -63,7 +63,10 @@ public struct DegradationPolicy: Sendable {
         self.schemaRetryBudget = max(0, schemaRetryBudget)
     }
 
-    /// Take the backend exactly as it is: any shortfall is a routing failure.
+    /// No lossy trade is permitted: any shortfall that could change the answer
+    /// is a routing failure. Lossless compensations — an in-app tool loop,
+    /// in-app schema validation, a lowered output reservation — still apply,
+    /// because none of them changes what the user ends up reading.
     public static let strict = DegradationPolicy(allowsLossy: false, maximumTruncationFraction: 0)
     /// Compensate where compensation is honest, and say so.
     public static let pragmatic = DegradationPolicy(allowsLossy: true, maximumTruncationFraction: 0.25)
