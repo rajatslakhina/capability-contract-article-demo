@@ -63,7 +63,7 @@ public struct DegradationPolicy: Sendable {
         self.schemaRetryBudget = max(0, schemaRetryBudget)
     }
 
-    /// Take the backend exactly as it#is: any shortfall is a routing failure.
+    /// Take the backend exactly as it is: any shortfall is a routing failure.
     public static let strict = DegradationPolicy(allowsLossy: false, maximumTruncationFraction: 0)
     /// Compensate where compensation is honest, and say so.
     public static let pragmatic = DegradationPolicy(allowsLossy: true, maximumTruncationFraction: 0.25)
